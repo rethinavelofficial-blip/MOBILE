@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yazhini Mobiles — Doctors for Mobiles</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #D42B2B;
+    --red-dark: #A81E1E;
+    --red-light: #E86060;
+    --red-pale: #FDEAEA;
+    --black: #FFFFFF;
+    --dark: #FDF5F5;
+    --mid: #FAF0F0;
+    --grey: #F2E4E4;
+    --light: #7A4A4A;
+    --white: #2A1010;
+    --border: rgba(212,43,43,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--red);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(212,43,43,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.97), rgba(255,255,255,0));
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: #2A1010;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7A4A4A;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--red); }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(212,43,43,0.10) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(212,43,43,0.07) 0%, transparent 50%),
+                #FFFFFF;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,43,43,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,43,43,0.07) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridShift 20s linear infinite;
+  }
+  @keyframes gridShift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(80px); }
+  }
+
+  .scanline {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(212,43,43,0.015) 2px,
+      rgba(212,43,43,0.015) 4px
+    );
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--red);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+    margin-bottom: 18px;
+  }
+
+  .hero-logo-wrap {
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+    margin-bottom: 28px;
+  }
+
+  .hero-logo-wrap svg { width: 260px; height: auto; filter: drop-shadow(0 0 30px rgba(212,43,43,0.35)); }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    letter-spacing: 6px;
+    line-height: 0.9;
+    color: #2A1010;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+  .hero-title span { color: var(--red); }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #AA7070;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.95s forwards;
+    margin-top: 14px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+
+  .btn-primary {
+    padding: 14px 40px;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none; cursor: none;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 14px 40px;
+    background: transparent;
+    color: #2A1010;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid rgba(212,43,43,0.4);
+    cursor: none;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: border-color 0.3s, color 0.3s, transform 0.2s, background 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeUp 0.8s 1.5s forwards;
+  }
+  .hero-scroll span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: #AA7070;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  .ticker {
+    background: var(--red);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex; gap: 0;
+    animation: tickerMove 25s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+    padding: 0 40px;
+  }
+  .ticker-sep { color: rgba(255,255,255,0.4); padding: 0 8px; }
+  @keyframes tickerMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .section { padding: 120px 60px; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 60px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .service-card {
+    position: relative;
+    background: var(--mid);
+    padding: 48px 36px;
+    overflow: hidden;
+    cursor: none;
+    transition: background 0.3s;
+    border: 1px solid var(--border);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--red);
+    transition: height 0.4s ease;
+  }
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover { background: var(--red-pale); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(212,43,43,0.10);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(212,43,43,0.20); }
+
+  .service-icon { font-size: 2rem; margin-bottom: 20px; display: block; }
+
+  .service-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--light);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .why-section {
+    background: var(--dark);
+    padding: 120px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-section::before {
+    content: 'WHY US';
+    position: absolute;
+    right: -40px; top: 50%; transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18rem;
+    color: rgba(212,43,43,0.05);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .why-text .section-title { margin-bottom: 24px; }
+  .why-desc {
+    font-size: 1.05rem;
+    color: var(--light);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .stats-row { display: flex; gap: 48px; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--red);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-top: 4px;
+  }
+
+  .why-features { display: flex; flex-direction: column; gap: 0; }
+  .feature-row {
+    display: flex; align-items: center; gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(212,43,43,0.15);
+    transition: padding-left 0.3s;
+  }
+  .feature-row:hover { padding-left: 12px; }
+  .feature-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--red);
+    min-width: 36px;
+  }
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+  .feature-sub {
+    font-size: 0.85rem;
+    color: var(--light);
+    font-weight: 300;
+  }
+
+  .brands-section {
+    padding: 80px 60px;
+    background: var(--black);
+    overflow: hidden;
+  }
+  .brands-label {
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: rgba(212,43,43,0.5);
+    margin-bottom: 40px;
+  }
+  .brands-row {
+    display: flex; gap: 60px; align-items: center; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .brand-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: rgba(212,43,43,0.25);
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .brand-tag:hover { color: var(--red); }
+
+  .process-section { padding: 120px 60px; background: var(--mid); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 12.5%; right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--red), transparent);
+  }
+  .step { text-align: center; padding: 0 24px; }
+  .step-circle {
+    width: 56px; height: 56px;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--red);
+    background: var(--black);
+    position: relative; z-index: 1;
+    transition: background 0.3s, color 0.3s;
+  }
+  .step:hover .step-circle { background: var(--red); color: #fff; }
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .step-desc { font-size: 0.85rem; color: var(--light); font-weight: 300; line-height: 1.6; }
+
+  /* ===== BOOK REPAIR FORM ===== */
+  .book-section { padding: 120px 60px; background: var(--dark); }
+  .book-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--black);
+    border-radius: 16px;
+    padding: 60px 50px;
+    box-shadow: 0 20px 60px rgba(212,43,43,0.10);
+    border: 1px solid var(--border);
+  }
+  .book-form { display: flex; flex-direction: column; gap: 24px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .form-input, .form-select, .form-textarea {
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--mid);
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    color: var(--white);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    cursor: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(212,43,43,0.12);
+  }
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23D42B2B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 44px;
+  }
+  .form-textarea { min-height: 140px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .btn-submit {
+    padding: 18px 48px;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 8px;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s, opacity 0.3s;
+    margin-top: 12px;
+    position: relative;
+  }
+  .btn-submit:hover:not(:disabled) { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+  /* Spinner inside button */
+  .btn-submit .spinner {
+    display: none;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  .btn-submit.loading .spinner { display: inline-block; }
+  .btn-submit.loading .btn-label { opacity: 0.7; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--light);
+    font-weight: 300;
+  }
+
+  /* Error banner */
+  .form-error {
+    display: none;
+    background: #fff0f0;
+    border: 1px solid rgba(212,43,43,0.3);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    color: var(--red);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .form-error.show { display: block; }
+  .form-error a { color: var(--red); font-weight: 600; }
+
+  /* Success state */
+  .form-success { display: none; text-align: center; padding: 40px; }
+  .form-success.show { display: block; }
+  .form-success-icon { font-size: 4rem; margin-bottom: 20px; }
+  .form-success-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .form-success-text { font-size: 1rem; color: var(--light); font-weight: 300; }
+
+  /* Fallback mailto button */
+  .mailto-fallback {
+    display: none;
+    text-align: center;
+    margin-top: 16px;
+  }
+  .mailto-fallback.show { display: block; }
+  .btn-mailto {
+    display: inline-block;
+    padding: 14px 32px;
+    background: transparent;
+    border: 2px solid var(--red);
+    color: var(--red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+    cursor: none;
+  }
+  .btn-mailto:hover { background: var(--red); color: #fff; }
+
+  .testimonials { padding: 120px 60px; background: var(--black); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .testi-card {
+    background: var(--mid);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    border: 1px solid var(--border);
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--red);
+    opacity: 0.2;
+    position: absolute;
+    top: 10px; left: 24px;
+    line-height: 1;
+  }
+  .testi-text {
+    font-size: 0.95rem;
+    color: var(--light);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+    margin-top: 20px;
+  }
+  .testi-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .testi-stars { color: var(--red); font-size: 0.8rem; margin-bottom: 8px; }
+
+  .cta-banner {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.05) 20px,
+      rgba(255,255,255,0.05) 40px
+    );
+  }
+  .cta-banner .section-title {
+    position: relative; z-index: 1;
+    color: #fff;
+    font-size: clamp(3rem, 7vw, 6rem);
+    margin-bottom: 20px;
+  }
+  .cta-sub {
+    position: relative; z-index: 1;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 40px;
+  }
+  .cta-phone {
+    position: relative; z-index: 1;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: #fff;
+    letter-spacing: 4px;
+    display: block;
+    text-decoration: none;
+    transition: opacity 0.3s;
+  }
+  .cta-phone:hover { opacity: 0.8; }
+
+  footer {
+    background: var(--dark);
+    padding: 60px 60px 30px;
+    border-top: 1px solid rgba(212,43,43,0.1);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+  .footer-brand span { color: var(--red); }
+  .footer-desc { font-size: 0.9rem; color: var(--light); font-weight: 300; line-height: 1.7; max-width: 300px; }
+  .footer-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 0.9rem;
+    color: var(--light);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s, padding-left 0.3s;
+    display: block;
+  }
+  .footer-links a:hover { color: var(--red); padding-left: 6px; }
+  .footer-bottom {
+    border-top: 1px solid rgba(212,43,43,0.1);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 0.8rem; color: rgba(42,16,16,0.4); font-weight: 300; }
+  .footer-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .map-section { padding: 120px 60px 80px; background: var(--mid); }
+  .map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 60px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(212,43,43,0.08);
+    border: 1px solid var(--border);
+  }
+  .map-container iframe { display: block; }
+  .map-info {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 36px 40px;
+    background: var(--black);
+  }
+  .map-info-item { display: flex; align-items: flex-start; gap: 14px; }
+  .map-info-icon { font-size: 1.5rem; margin-top: 2px; }
+  .map-info-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .map-info-text { font-size: 0.9rem; color: var(--light); font-weight: 300; line-height: 1.5; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .accent-line {
+    width: 48px; height: 3px;
+    background: var(--red);
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .section, .why-section, .brands-section, .process-section, .testimonials, .cta-banner, .map-section, .book-section { padding: 80px 24px; }
+    .why-grid { grid-template-columns: 1fr; gap: 48px; }
+    .stats-row { gap: 28px; flex-wrap: wrap; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    .map-info { flex-direction: column; padding: 24px 20px; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+    .book-container { padding: 40px 24px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  /* Review display cards */
+.review-display {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  background: var(--mid);
+  padding: 28px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(212,43,43,0.12);
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+}
+
+.review-stars {
+  color: var(--red);
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.review-text {
+  font-size: 0.9rem;
+  color: var(--light);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.review-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>Y</span>AZHINI</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#book">Book Repair</a></li>
+    <li><a href="#map">Location</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="scanline"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Kariyapatti's Trusted Mobile Repair Experts</p>
+    <div class="hero-logo-wrap">
+      <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(-15 150 80)">
+          <rect x="80" y="20" width="100" height="130" rx="14" ry="14" fill="none" stroke="#D42B2B" stroke-width="10"/>
+          <rect x="114" y="28" width="32" height="7" rx="3" fill="#2A1010"/>
+          <line x1="30" y1="70" x2="80" y2="70" stroke="#D42B2B" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="22" cy="70" r="12" fill="none" stroke="#D42B2B" stroke-width="8"/>
+          <line x1="15" y1="63" x2="29" y2="77" stroke="#D42B2B" stroke-width="6"/>
+        </g>
+        <g transform="rotate(15 150 145)">
+          <rect x="110" y="100" width="90" height="120" rx="14" ry="14" fill="none" stroke="#2A1010" stroke-width="10"/>
+          <circle cx="155" cy="162" r="14" fill="none" stroke="#2A1010" stroke-width="7"/>
+          <line x1="200" y1="162" x2="255" y2="162" stroke="#2A1010" stroke-width="8" stroke-linecap="round"/>
+          <polygon points="255,155 268,162 255,169" fill="#2A1010"/>
+        </g>
+      </svg>
+    </div>
+    <h1 class="hero-title"><span>YAZHINI</span> MOBILES</h1>
+    <p class="hero-sub">Doctors for Mobiles</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="#book" class="btn-outline">Book Repair</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Screen Replacement <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Battery Replacement <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Water Damage Repair <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Software Flash <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Charging Port Fix <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Camera Repair <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Motherboard Service <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Back Glass Replacement <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Screen Replacement <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Battery Replacement <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Water Damage Repair <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Software Flash <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Charging Port Fix <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Camera Repair <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Motherboard Service <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Back Glass Replacement <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="reveal">
+    <p class="section-label">What We Fix</p>
+    <div class="accent-line"></div>
+    <h2 class="section-title">OUR<br>SERVICES</h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">📱</span>
+      <div class="service-title">Screen Replacement</div>
+      <div class="service-desc">Cracked or shattered display? We replace screens with OEM-grade panels — restored to factory clarity in under an hour.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">🔋</span>
+      <div class="service-title">Battery Replacement</div>
+      <div class="service-desc">Rapid drain, swollen battery, or random shutdowns? Get your original battery life back with genuine-grade cells.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">💧</span>
+      <div class="service-title">Water Damage</div>
+      <div class="service-desc">Dropped in water? Don't panic. Bring it in immediately — our ultrasonic cleaning and drying process saves most devices.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">🔌</span>
+      <div class="service-title">Charging Port Repair</div>
+      <div class="service-desc">Phone not charging? Loose port or broken connector — we diagnose and fix all USB-C, micro-USB, and Lightning ports.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <span class="service-icon">📸</span>
+      <div class="service-title">Camera Repair</div>
+      <div class="service-desc">Blurry shots, black screen, or cracked lens? Front and rear camera module replacement for all major models.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <span class="service-icon">⚙️</span>
+      <div class="service-title">Software & Flashing</div>
+      <div class="service-desc">Stuck on boot, soft-brick, pattern lock? We flash firmware, remove locks, and restore your OS cleanly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="why-section">
+  <div class="why-grid">
+    <div class="why-text reveal">
+      <p class="section-label">The Difference</p>
+      <div class="accent-line"></div>
+      <h2 class="section-title">WHY CHOOSE<br>YAZHINI?</h2>
+      <p class="why-desc">We treat every phone like it's our own. With years of hands-on experience, genuine parts, and transparent pricing — there are no surprises here. Just honest repairs done right.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">5K+</div>
+          <div class="stat-label">Phones Repaired</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1HR</div>
+          <div class="stat-label">Avg Turnaround</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-features reveal">
+      <div class="feature-row">
+        <div class="feature-num">01</div>
+        <div class="feature-text">
+          <div class="feature-title">Genuine Parts Only</div>
+          <div class="feature-sub">No counterfeit components — only OEM-grade parts used</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-num">02</div>
+        <div class="feature-text">
+          <div class="feature-title">Transparent Pricing</div>
+          <div class="feature-sub">Free diagnosis — you'll know the cost before we start</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-num">03</div>
+        <div class="feature-text">
+          <div class="feature-title">90-Day Warranty</div>
+          <div class="feature-sub">All repairs backed by our service guarantee</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-num">04</div>
+        <div class="feature-text">
+          <div class="feature-title">Express Service</div>
+          <div class="feature-sub">Most common repairs completed same day — often within the hour</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-num">05</div>
+        <div class="feature-text">
+          <div class="feature-title">All Major Brands</div>
+          <div class="feature-sub">Apple, Samsung, OnePlus, Xiaomi, Vivo, OPPO and more</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section">
+  <p class="brands-label">We Service All Major Brands</p>
+  <div class="brands-row">
+    <span class="brand-tag">Apple</span>
+    <span class="brand-tag">Samsung</span>
+    <span class="brand-tag">OnePlus</span>
+    <span class="brand-tag">Xiaomi</span>
+    <span class="brand-tag">Realme</span>
+    <span class="brand-tag">Vivo</span>
+    <span class="brand-tag">OPPO</span>
+    <span class="brand-tag">Nokia</span>
+    <span class="brand-tag">Motorola</span>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process-section">
+  <div class="reveal">
+    <p class="section-label">How It Works</p>
+    <div class="accent-line"></div>
+    <h2 class="section-title">4 STEPS TO<br>A FIXED PHONE</h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="step">
+      <div class="step-circle">01</div>
+      <div class="step-title">Walk In</div>
+      <div class="step-desc">Bring your device to our shop — no appointment needed for most repairs.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">02</div>
+      <div class="step-title">Free Diagnosis</div>
+      <div class="step-desc">Our technician inspects your phone and gives you a clear, honest quote.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">03</div>
+      <div class="step-title">Expert Repair</div>
+      <div class="step-desc">We fix your device using quality parts with precision and care.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">04</div>
+      <div class="step-title">Pick Up &amp; Go</div>
+      <div class="step-desc">Collect your fully tested, repaired phone — good as new.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOK REPAIR FORM ===== -->
+<section id="book" class="book-section">
+  <div class="reveal">
+    <p class="section-label" style="text-align:center;">Book Your Repair</p>
+    <div class="accent-line" style="margin:0 auto 16px;"></div>
+    <h2 class="section-title" style="text-align:center;">SUBMIT YOUR<br>REPAIR REQUEST</h2>
+  </div>
+  <div class="book-container reveal">
+
+
+
+    <form class="book-form" id="repairForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="customerName">Your Name</label>
+          <input type="text" class="form-input" id="customerName" name="name" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="customerPhone">Phone Number</label>
+          <input type="tel" class="form-input" id="customerPhone" name="phone" placeholder="+91 98765 43210" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="brandSelect">Select Brand</label>
+          <select class="form-select" id="brandSelect" name="brand" required>
+            <option value="">Choose brand...</option>
+            <option value="Apple">Apple</option>
+            <option value="Samsung">Samsung</option>
+            <option value="OnePlus">OnePlus</option>
+            <option value="Xiaomi">Xiaomi</option>
+            <option value="Realme">Realme</option>
+            <option value="Vivo">Vivo</option>
+            <option value="OPPO">OPPO</option>
+            <option value="Nokia">Nokia</option>
+            <option value="Motorola">Motorola</option>
+            <option value="Google">Google</option>
+            <option value="Nothing">Nothing</option>
+            <option value="iQOO">iQOO</option>
+            <option value="Poco">Poco</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modelSelect">Select Model</label>
+          <select class="form-select" id="modelSelect" name="model" required>
+            <option value="">Choose brand first...</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="problemDesc">Describe the Problem</label>
+        <textarea class="form-textarea" id="problemDesc" name="problem" placeholder="Tell us what's wrong with your phone..." required></textarea>
+      </div>
+
+      <!-- Error message -->
+      <div class="form-error" id="formError">
+        ⚠️ Submission failed. Please try again or
+        <a id="mailtoLink" href="#">email us directly</a>.
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span class="btn-label">Submit Repair Request</span>
+        <span class="spinner"></span>
+      </button>
+      <p class="form-note">We'll contact you within 2 hours to confirm your booking</p>
+
+      <!-- Mailto fallback shown on repeated failures -->
+      <div class="mailto-fallback" id="mailtoFallback">
+        <p style="font-size:0.85rem;color:var(--light);margin-bottom:12px;">Or send us an email directly:</p>
+        <a class="btn-mailto" id="mailtoBtn" href="#">📧 Email Us Your Details</a>
+      </div>
+    </form>
+
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">✨</div>
+      <h3 class="form-success-title">Request Submitted!</h3>
+      <p class="form-success-text">Thank you for choosing Yazhini Mobiles. We'll call you shortly to confirm your repair booking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="reveal">
+    <p class="section-label">Customer Stories</p>
+    <div class="accent-line"></div>
+    <h2 class="section-title">WHAT PEOPLE<br>ARE SAYING</h2>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">Dropped my iPhone in water and thought it was done. Brought it to Yazhini and within 2 hours it was working perfectly. Absolutely incredible service!</div>
+      <div class="testi-name">Priya R. — Kariyapatti</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">Best mobile repair shop in the area. Replaced my Samsung screen in 45 minutes and the price was very fair. Won't go anywhere else.</div>
+      <div class="testi-name">Karthik M. — Virudhunagar</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">They diagnosed my charging issue for free and fixed it in 30 minutes. Super honest, no unnecessary upselling. Highly recommend Yazhini Mobiles!</div>
+      <div class="testi-name">Kavitha S. — Aruppukkottai</div>
+    </div>
+  </div>
+</section>
+<section class="book-section review-section">
+  <div class="reveal">
+    <p class="section-label" style="text-align:center;">Customer Feedback</p>
+    <div class="accent-line" style="margin:0 auto 16px;"></div>
+    <h2 class="section-title" style="text-align:center;">ADD YOUR<br>REVIEW</h2>
+  </div>
+
+  <div class="book-container reveal">
+    <form class="book-form" id="reviewForm">
+      
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" id="reviewName" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Rating</label>
+        <select class="form-select" id="reviewRating" required>
+          <option value="">Select rating</option>
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★☆</option>
+          <option value="3">★★★☆☆</option>
+          <option value="2">★★☆☆☆</option>
+          <option value="1">★☆☆☆☆</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Your Review</label>
+        <textarea class="form-textarea" id="reviewText" required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Review</button>
+    </form>
+  </div>
+
+  <!-- ⭐ REVIEW DISPLAY AREA -->
+  <div class="review-display" id="reviewDisplay"></div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-banner">
+  <h2 class="section-title">YOUR PHONE<br>DESERVES A DOCTOR</h2>
+  <p class="cta-sub">Walk in today — Free Diagnosis • No Appointment Needed</p>
+  <a class="cta-phone" href="tel:+919876543210">+91 98765 43210</a>
+</section>
+
+<!-- MAP SECTION -->
+<section id="map" class="map-section">
+  <div class="reveal">
+    <p class="section-label" style="text-align:center;">Find Us</p>
+    <div class="accent-line" style="margin:0 auto 16px;"></div>
+    <h2 class="section-title" style="text-align:center;">OUR<br>LOCATION</h2>
+  </div>
+  <div class="map-container reveal">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15740.012!2d78.0932!3d9.6685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b01a5e07f1a7f0f%3A0x3b01a5e07f1a7f0f!2sKariyapatti%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+      width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-info">
+      <div class="map-info-item">
+        <span class="map-info-icon">📍</span>
+        <div>
+          <div class="map-info-title">Address</div>
+          <div class="map-info-text">Main Road, Kariyapatti, Virudhunagar District, Tamil Nadu 626106</div>
+        </div>
+      </div>
+      <div class="map-info-item">
+        <span class="map-info-icon">🕐</span>
+        <div>
+          <div class="map-info-title">Working Hours</div>
+          <div class="map-info-text">Mon–Sat: 9am – 8pm &nbsp;|&nbsp; Sunday: 10am – 6pm</div>
+        </div>
+      </div>
+      <div class="map-info-item">
+        <span class="map-info-icon">📞</span>
+        <div>
+          <div class="map-info-title">Call Us</div>
+          <div class="map-info-text"><a href="tel:+919876543210" style="color:var(--red);text-decoration:none;">+91 98765 43210</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><span>YAZHINI</span> MOBILES</div>
+      <p class="footer-desc">Kariyapatti's trusted mobile repair specialists. We bring your phone back to life with skill, speed, and honesty.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Screen Replacement</a></li>
+        <li><a href="#services">Battery Repair</a></li>
+        <li><a href="#services">Water Damage</a></li>
+        <li><a href="#services">Software Flash</a></li>
+        <li><a href="#services">Camera Repair</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit Us</div>
+      <ul class="footer-links">
+        <li><a href="#map">Kariyapatti, Tamil Nadu</a></li>
+        <li><a href="#">Mon–Sat: 9am – 8pm</a></li>
+        <li><a href="#">Sunday: 10am – 6pm</a></li>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Yazhini Mobiles. All rights reserved.</p>
+    <p class="footer-tagline">Doctors for Mobiles</p>
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  //  CONFIGURATION — Replace YOUR_FORM_ID with your real Formspree ID
+  //  Steps:
+  //  1. Go to https://formspree.io and sign up (free)
+  //  2. Click "+ New Form", name it "Yazhini Repair Request"
+  //  3. Set email to: rethinavel426@gmail.com
+  //  4. Copy the form ID (looks like: xwpkabcd)
+  //  5. Paste it below replacing YOUR_FORM_ID
+  //  6. Delete the yellow setup notice div above
+  // ============================================================
+  const FORMSPREE_ID = 'mqeyrool'; // ← REPLACE THIS
+  const SHOP_EMAIL   = 'rethinavel426@gmail.com';
+  const SHOP_PHONE   = '+919876543210';
+  // ============================================================
+
+  // Custom Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button, .service-card, .brand-tag, .form-input, .form-select, .form-textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '52px'; ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Brand/Model Data
+  const phoneModels = {
+    'Apple': ['iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15 Plus','iPhone 15','iPhone 14 Pro Max','iPhone 14 Pro','iPhone 14 Plus','iPhone 14','iPhone 13 Pro Max','iPhone 13 Pro','iPhone 13','iPhone 13 Mini','iPhone 12 Pro Max','iPhone 12 Pro','iPhone 12','iPhone 12 Mini','iPhone 11 Pro Max','iPhone 11 Pro','iPhone 11','iPhone XS Max','iPhone XS','iPhone XR','iPhone X','iPhone SE (3rd Gen)','iPhone SE (2nd Gen)','iPhone 8 Plus','iPhone 8','iPhone 7 Plus','iPhone 7','Other iPhone Model'],
+    'Samsung': ['Galaxy S24 Ultra','Galaxy S24+','Galaxy S24','Galaxy S23 Ultra','Galaxy S23+','Galaxy S23','Galaxy S23 FE','Galaxy S22 Ultra','Galaxy S22+','Galaxy S22','Galaxy S21 Ultra','Galaxy S21+','Galaxy S21','Galaxy S21 FE','Galaxy Z Fold 5','Galaxy Z Fold 4','Galaxy Z Fold 3','Galaxy Z Flip 5','Galaxy Z Flip 4','Galaxy Z Flip 3','Galaxy A54','Galaxy A53','Galaxy A34','Galaxy A33','Galaxy A24','Galaxy A23','Galaxy A14','Galaxy A13','Galaxy M54','Galaxy M53','Galaxy M34','Galaxy M14','Galaxy F54','Galaxy F34','Galaxy F14','Other Samsung Model'],
+    'OnePlus': ['OnePlus 12','OnePlus 12R','OnePlus 11','OnePlus 11R','OnePlus 10 Pro','OnePlus 10T','OnePlus 10R','OnePlus 9 Pro','OnePlus 9','OnePlus 9R','OnePlus 9RT','OnePlus Nord 3','OnePlus Nord CE 3','OnePlus Nord CE 3 Lite','OnePlus Nord 2T','OnePlus Nord CE 2','OnePlus Nord CE 2 Lite','OnePlus Nord N30','OnePlus Nord N20','Other OnePlus Model'],
+    'Xiaomi': ['Xiaomi 14 Ultra','Xiaomi 14 Pro','Xiaomi 14','Xiaomi 13 Ultra','Xiaomi 13 Pro','Xiaomi 13','Xiaomi 13 Lite','Xiaomi 12 Pro','Xiaomi 12','Xiaomi 12 Lite','Redmi Note 13 Pro+','Redmi Note 13 Pro','Redmi Note 13','Redmi Note 12 Pro+','Redmi Note 12 Pro','Redmi Note 12','Redmi 13C','Redmi 12','Redmi 12C','Redmi A3','Redmi A2','Redmi A1','Other Xiaomi Model'],
+    'Realme': ['Realme GT 5 Pro','Realme GT 5','Realme GT Neo 5','Realme GT 3','Realme GT Neo 3','Realme 12 Pro+','Realme 12 Pro','Realme 12','Realme 11 Pro+','Realme 11 Pro','Realme 11','Realme Narzo 60 Pro','Realme Narzo 60','Realme C67','Realme C55','Realme C53','Other Realme Model'],
+    'Vivo': ['Vivo X100 Pro','Vivo X100','Vivo X90 Pro','Vivo X90','Vivo V30 Pro','Vivo V30','Vivo V30e','Vivo V29 Pro','Vivo V29','Vivo V29e','Vivo Y100','Vivo Y78','Vivo Y56','Vivo T2 Pro','Vivo T2','Vivo T1','Other Vivo Model'],
+    'OPPO': ['OPPO Find X7 Ultra','OPPO Find X7','OPPO Find X6 Pro','OPPO Find X6','OPPO Reno 11 Pro','OPPO Reno 11','OPPO Reno 11F','OPPO Reno 10 Pro+','OPPO Reno 10 Pro','OPPO Reno 10','OPPO F25 Pro','OPPO F23','OPPO A79','OPPO A78','OPPO A58','OPPO A38','OPPO K12','OPPO K11','Other OPPO Model'],
+    'Nokia': ['Nokia G42','Nokia G22','Nokia G21','Nokia G20','Nokia C32','Nokia C22','Nokia C21','Nokia C12','Nokia X30','Nokia XR21','Nokia XR20','Other Nokia Model'],
+    'Motorola': ['Motorola Edge 50 Ultra','Motorola Edge 50 Pro','Motorola Edge 50','Motorola Edge 40 Pro','Motorola Edge 40 Neo','Motorola Edge 40','Moto G84','Moto G73','Moto G64','Moto G54','Moto G34','Moto G24','Moto G14','Moto E14','Moto E13','Motorola Razr 40 Ultra','Motorola Razr 40','Other Motorola Model'],
+    'Google': ['Google Pixel 8 Pro','Google Pixel 8','Google Pixel 8a','Google Pixel 7 Pro','Google Pixel 7','Google Pixel 7a','Google Pixel 6 Pro','Google Pixel 6','Google Pixel 6a','Google Pixel Fold','Other Google Model'],
+    'Nothing': ['Nothing Phone (2a)','Nothing Phone (2)','Nothing Phone (1)','Other Nothing Model'],
+    'iQOO': ['iQOO 12 Pro','iQOO 12','iQOO Neo 9 Pro','iQOO Neo 9','iQOO Z9','iQOO Z8','iQOO Z7 Pro','iQOO Z7','Other iQOO Model'],
+    'Poco': ['Poco F6 Pro','Poco F6','Poco F5 Pro','Poco F5','Poco X6 Pro','Poco X6','Poco X5 Pro','Poco X5','Poco M6 Pro','Poco M6','Poco M5','Poco M4 Pro','Poco C65','Poco C55','Other Poco Model'],
+    'Other': ['Please specify in problem description']
+  };
+
+  const brandSelect = document.getElementById('brandSelect');
+  const modelSelect = document.getElementById('modelSelect');
+  brandSelect.addEventListener('change', function() {
+    const brand = this.value;
+    modelSelect.innerHTML = '<option value="">Choose model...</option>';
+    if (brand && phoneModels[brand]) {
+      phoneModels[brand].forEach(model => {
+        const opt = document.createElement('option');
+        opt.value = model; opt.textContent = model;
+        modelSelect.appendChild(opt);
+      });
+    }
+  });
+
+  // ============================================================
+  //  FORM SUBMISSION — Formspree with mailto fallback
+  // ============================================================
+  const repairForm   = document.getElementById('repairForm');
+  const formSuccess  = document.getElementById('formSuccess');
+  const formError    = document.getElementById('formError');
+  const submitBtn    = document.getElementById('submitBtn');
+  const mailtoLink   = document.getElementById('mailtoLink');
+  const mailtoBtn    = document.getElementById('mailtoBtn');
+  const mailtoFallback = document.getElementById('mailtoFallback');
+
+  function buildMailtoHref(data) {
+    const subject = encodeURIComponent('Repair Request - Yazhini Mobiles');
+    const body = encodeURIComponent(
+      'Name: ' + (data.get('name') || '') + '\n' +
+      'Phone: ' + (data.get('phone') || '') + '\n' +
+      'Brand: ' + (data.get('brand') || '') + '\n' +
+      'Model: ' + (data.get('model') || '') + '\n\n' +
+      'Problem:\n' + (data.get('problem') || '')
+    );
+    return 'mailto:' + SHOP_EMAIL + '?subject=' + subject + '&body=' + body;
+  }
+
+  repairForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    formError.classList.remove('show');
+    mailtoFallback.classList.remove('show');
+
+    // Basic validation
+    const name    = document.getElementById('customerName').value.trim();
+    const phone   = document.getElementById('customerPhone').value.trim();
+    const brand   = brandSelect.value;
+    const model   = modelSelect.value;
+    const problem = document.getElementById('problemDesc').value.trim();
+    if (!name || !phone || !brand || !model || !problem) {
+      formError.textContent = '⚠️ Please fill in all fields before submitting.';
+      formError.classList.add('show');
+      return;
+    }
+
+    // Loading state
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+    submitBtn.querySelector('.btn-label').textContent = 'Sending…';
+
+    const formData = new FormData(repairForm);
+    // Update mailto links with live form data
+    const mailtoHref = buildMailtoHref(formData);
+    mailtoLink.href = mailtoHref;
+    mailtoBtn.href  = mailtoHref;
+
+    // Check if Formspree ID has been configured
+    if (FORMSPREE_ID === 'YOUR_FORM_ID') {
+      // Not configured yet — open mailto directly
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('loading');
+      submitBtn.querySelector('.btn-label').textContent = 'Submit Repair Request';
+      formError.innerHTML = '⚠️ Form not yet connected to email. <a href="' + mailtoHref + '">Click here to email us directly</a> — or see the setup instructions above.';
+      formError.classList.add('show');
+      mailtoFallback.classList.add('show');
+      return;
+    }
+
+    try {
+      const response = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        // SUCCESS
+        repairForm.style.display = 'none';
+        formSuccess.classList.add('show');
+        repairForm.reset();
+      } else {
+        // Formspree returned an error (e.g. unverified form)
+        const json = await response.json().catch(() => ({}));
+        throw new Error(json.error || 'Server error ' + response.status);
+      }
+    } catch (err) {
+      console.error('Form submission error:', err);
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('loading');
+      submitBtn.querySelector('.btn-label').textContent = 'Submit Repair Request';
+      formError.innerHTML = '⚠️ Could not send — please <a href="' + mailtoHref + '">email us directly</a> or call <a href="tel:' + SHOP_PHONE + '">' + SHOP_PHONE + '</a>.';
+      formError.classList.add('show');
+      mailtoFallback.classList.add('show');
+    }
+  });
+  const reviewForm = document.getElementById('reviewForm');
+const reviewDisplay = document.getElementById('reviewDisplay');
+
+reviewForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('reviewName').value;
+  const rating = document.getElementById('reviewRating').value;
+  const text = document.getElementById('reviewText').value;
+
+  // Convert rating to stars
+  let stars = '★★★★★'.slice(0, rating) + '☆☆☆☆☆'.slice(rating);
+
+  // Create review card
+  const card = document.createElement('div');
+  card.className = 'review-card';
+
+  card.innerHTML = `
+    <div class="review-stars">${stars}</div>
+    <div class="review-text">${text}</div>
+    <div class="review-name">${name}</div>
+  `;
+
+  // Add to page (top)
+  reviewDisplay.prepend(card);
+
+  // Reset form
+  reviewForm.reset();
+});
+</script>
+</body>
+</html>
